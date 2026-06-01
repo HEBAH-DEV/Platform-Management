@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane prefHeight="492.0" prefWidth="1339.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.gestionplateforme.UtilisateursController">
+    <Text fx:id="titleText" layoutX="501.0" layoutY="51.0" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-fill: red;" text="Nos Utilisateurs" AnchorPane.leftAnchor="501.0" AnchorPane.rightAnchor="358.60546875" AnchorPane.topAnchor="25.0">
+        <font>
+            <Font size="36.0" />
+        </font>
+    </Text>
+
+    <Button fx:id="deconnexionButton" onAction="#handleDeconnexion" text="Se déconnecter" />
+    <Button fx:id="accueilButton" layoutX="125.0" layoutY="1.0" onAction="#handleAccueilButtonAction" text="Accueil" />
+    <HBox alignment="CENTER_LEFT" layoutX="28.0" layoutY="86.0" prefHeight="392.0" prefWidth="1190.0" spacing="20" AnchorPane.bottomAnchor="14.0" AnchorPane.leftAnchor="28.0" AnchorPane.rightAnchor="121.0" AnchorPane.topAnchor="86.0">
+        <TableView fx:id="tableView" prefHeight="400" prefWidth="715.0">
+            <columns>
+                <TableColumn fx:id="nomColumn" text="Nom" />
+                <TableColumn fx:id="prenomColumn" text="Prénom" />
+                <TableColumn fx:id="cinColumn" text="CIN" />
+                <TableColumn fx:id="telColumn" text="Téléphone" />
+                <TableColumn fx:id="dateNaissanceColumn" prefWidth="184.666748046875" text="Date de Naissance" />
+                <TableColumn fx:id="statusColumn" prefWidth="70.6666259765625" text="Status" />
+                <TableColumn fx:id="orientationColumn" prefWidth="110.66668701171875" text="Orientation" />
+            </columns>
+        </TableView>
+
+        <VBox alignment="CENTER_LEFT" prefHeight="400.0" prefWidth="450.0" spacing="10">
+            <HBox spacing="10">
+                <Button onAction="#handleAddUser" text="Ajouter Utilisateur" />
+                <Button onAction="#handleUpdateUser" text="Modifier Utilisateur" />
+                <Button onAction="#handleDeleteUser" text="Supprimer Utilisateur" />
+            </HBox>
+            <VBox prefHeight="237.0" prefWidth="367.0" spacing="10">
+                <TextField fx:id="nomField" promptText="Nom" />
+                <TextField fx:id="prenomField" promptText="Prénom" />
+                <TextField fx:id="cinField" promptText="CIN" />
+                <TextField fx:id="telField" prefHeight="25.0" prefWidth="357.0" promptText="Téléphone" />
+
+                <!-- Utilisation d'un DatePicker pour la date de naissance -->
+                <DatePicker fx:id="dateNaissancePicker" promptText="Date de Naissance" />
+
+                <TextField fx:id="statusField" promptText="Status" />
+                <ComboBox fx:id="orientationComboBox" prefHeight="25.0" prefWidth="451.0" promptText="Orientation">
+                    <items>
+                        <FXCollections fx:factory="observableArrayList">
+                            <String fx:value="indh" />
+                            <String fx:value="caedel" />
+                            <String fx:value="Maroc INOV" />
+                            <String fx:value="reserver une salle" />
+                        </FXCollections>
+                    </items>
+                </ComboBox>
+            </VBox>
+        </VBox>
+    </HBox>
+</AnchorPane>
